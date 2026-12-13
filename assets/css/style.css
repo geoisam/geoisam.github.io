@@ -1,0 +1,1035 @@
+/* 01 基础重置与排版 */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* 锚点留白 = 顶栏高度（JS 写入 --topbar-h）；减 1px 免得露出上一屏 */
+  scroll-padding-top: calc(var(--topbar-h, 4rem) - 1px);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  background-color: rgb(var(--mdui-color-background));
+  color: rgb(var(--mdui-color-on-background));
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .3s, color .3s;
+}
+
+/* 标题：字号随视口增长，1200px 起固定 */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 .5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h1 { font-size: calc(1.375rem + 1.5vw); }
+h2 { font-size: calc(1.325rem + .9vw); }
+h3 { font-size: calc(1.3rem + .6vw); }
+h4 { font-size: calc(1.275rem + .3vw); }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+@media (min-width: 1200px) {
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.75rem; }
+  h4 { font-size: 1.5rem; }
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul {
+  margin: 0 0 1rem;
+  padding-left: 2rem;
+  list-style: none;
+}
+
+a {
+  color: rgb(var(--mdui-color-primary));
+  text-decoration: none;
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  caption-side: bottom;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: inherit;
+  text-align: -webkit-match-parent;
+}
+
+button {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+
+/* 02 布局：容器与栅格（数值与 Bootstrap 5.3 一致） */
+
+.container {
+  --bs-gutter-x: 1.5rem;
+
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: calc(var(--bs-gutter-x) * .5);
+  padding-left: calc(var(--bs-gutter-x) * .5);
+}
+
+@media (min-width: 576px) { .container { max-width: 540px; } }
+@media (min-width: 768px) { .container { max-width: 720px; } }
+@media (min-width: 992px) { .container { max-width: 960px; } }
+@media (min-width: 1200px) { .container { max-width: 1140px; } }
+@media (min-width: 1400px) { .container { max-width: 1320px; } }
+
+.row {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(-1 * var(--bs-gutter-y));
+  margin-right: calc(-.5 * var(--bs-gutter-x));
+  margin-left: calc(-.5 * var(--bs-gutter-x));
+}
+
+.row > * {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  margin-top: var(--bs-gutter-y);
+  padding-right: calc(var(--bs-gutter-x) * .5);
+  padding-left: calc(var(--bs-gutter-x) * .5);
+}
+
+.col { flex: 1 0 0%; }
+.col-10 { flex: 0 0 auto; width: 83.33333333%; }
+.col-12 { flex: 0 0 auto; width: 100%; }
+
+@media (min-width: 768px) {
+  .col-md-10 { flex: 0 0 auto; width: 83.33333333%; }
+}
+
+@media (min-width: 1200px) {
+  .col-xl-8 { flex: 0 0 auto; width: 66.66666667%; }
+  .col-xl-10 { flex: 0 0 auto; width: 83.33333333%; }
+}
+
+.row-cols-1 > * { flex: 0 0 auto; width: 100%; }
+.row-cols-2 > * { flex: 0 0 auto; width: 50%; }
+
+@media (min-width: 768px) {
+  .row-cols-md-2 > * { flex: 0 0 auto; width: 50%; }
+  .row-cols-md-4 > * { flex: 0 0 auto; width: 25%; }
+}
+
+@media (min-width: 1200px) {
+  .row-cols-xl-3 > * { flex: 0 0 auto; width: 33.33333333%; }
+  .row-cols-xl-6 > * { flex: 0 0 auto; width: 16.66666667%; }
+}
+
+
+/* 03 工具类 */
+
+/* 显示与定位 */
+.d-flex { display: flex !important; }
+
+/* 对齐 */
+.justify-content-center { justify-content: center !important; }
+.align-items-end { align-items: flex-end !important; }
+
+/* 文字 */
+.text-center { text-align: center !important; }
+.text-white { color: #fff !important; }
+.text-muted { color: rgb(var(--mdui-color-on-surface-variant)) !important; }
+.fw-bold { font-weight: 700 !important; }
+.link-secondary { color: #6c757d !important; }
+.border-0 { border: 0 !important; }
+
+.fs-1 { font-size: calc(1.375rem + 1.5vw) !important; }
+
+@media (min-width: 1200px) {
+  .fs-1 { font-size: 2.5rem !important; }
+}
+
+/* 外边距 */
+.m-1 { margin: .25rem !important; }
+.mb-2 { margin-bottom: .5rem !important; }
+.mt-5 { margin-top: 3rem !important; }
+.mt-auto { margin-top: auto !important; }
+.mx-auto { margin-right: auto !important; margin-left: auto !important; }
+.my-2 { margin-top: .5rem !important; margin-bottom: .5rem !important; }
+.my-3 { margin-top: 1rem !important; margin-bottom: 1rem !important; }
+.my-4 { margin-top: 1.5rem !important; margin-bottom: 1.5rem !important; }
+
+/* 内边距 */
+.p-0 { padding: 0 !important; }
+.p-2 { padding: .5rem !important; }
+.py-1 { padding-top: .25rem !important; padding-bottom: .25rem !important; }
+.py-2 { padding-top: .5rem !important; padding-bottom: .5rem !important; }
+.py-3 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+.py-5 { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+
+@media (min-width: 576px) {
+  .px-sm-5 { padding-right: 3rem !important; padding-left: 3rem !important; }
+}
+
+
+/* 04 组件：卡片 / 标题分隔线 / 进度条 */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid rgba(0, 0, 0, .175);
+  border-radius: .375rem;
+  background-color: rgb(var(--mdui-color-surface-container));
+  background-clip: border-box;
+  color: rgb(var(--mdui-color-on-surface));
+  word-wrap: break-word;
+}
+
+.card-body {
+  flex: 1 1 auto;
+  padding: 1rem;
+}
+
+/* 小节标题下的装饰短线，配色由 .bg-primary 提供 */
+.divider {
+  width: 3.25rem;
+  height: .25rem;
+  margin: 1.5rem auto;
+  border-radius: .25rem;
+}
+
+mdui-linear-progress {
+  height: .75rem;
+  border-radius: .45rem;
+}
+
+
+/* 05 主题适配：Bootstrap 类跟随 mdui 主题 */
+
+.bg-light {
+  background-color: rgb(var(--mdui-color-surface-container-low)) !important;
+}
+
+.bg-primary {
+  background-color: rgb(var(--mdui-color-primary)) !important;
+}
+
+
+/* 06 预加载遮罩 */
+
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: rgb(var(--mdui-color-surface));
+}
+
+
+/* 07 首屏 Hero */
+
+#home {
+  position: relative;
+  min-height: 100vh;
+  background-color: #000;
+  background-image: url(../img/background.png);
+  background-position: center center;
+  background-size: cover;
+  /* 首屏固定在深色壁纸上，前景色与发光不跟随主题（深色下 mdui 的 on-primary 会反转） */
+  --home-ink: 255, 255, 255;
+  --home-glow: rgba(255, 255, 255, .75);
+}
+
+/* 两层同样的暗色蒙版叠加，压暗壁纸让白字更稳 */
+#home:before,
+#home:after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  content: "";
+  background-color: rgba(var(--mdui-color-scrim), .25);
+}
+
+#home > div {
+  position: relative;
+  z-index: 2;
+}
+
+#home .row {
+  height: 80vh;
+}
+
+#home .avatar {
+  /* 本地默认头像：QQ 头像（main.js 的 initAvatar）加载成功才会被内联样式覆盖 */
+  width: 12rem;
+  height: 12rem;
+  margin: .5rem auto;
+  border-radius: 50%;
+  background-image: url(../img/avatar.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* 白发光 + 一圈极淡描边，深浅色下都能把头像从壁纸里「提」出来 */
+  box-shadow: 0 0 7px var(--home-glow), 0 0 18px rgba(var(--home-ink), .18), inset 0 0 0 1px rgba(var(--home-ink), .12);
+  transition: transform .4s ease-out;
+}
+
+#home .name,
+#home .desc {
+  text-shadow: 0 0 7px var(--home-glow), 0 1px 2px rgba(0, 0, 0, .35);
+}
+
+#home .name {
+  font-family: Pacifico, system-ui, sans-serif;
+  font-size: 2.11rem;
+}
+
+#home .desc {
+  font-size: .985rem;
+}
+
+@keyframes bounce {
+  0%,
+  100% { transform: translateY(0); }
+
+  50% { transform: translateY(-18px); }
+}
+
+#home .page-scroll svg {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto;
+  animation: bounce 1.2s infinite ease-in-out;
+}
+
+/* 社交按钮：毛玻璃圆钮，背景模糊 + 渐变玻璃厚度 + 上沿内高光 */
+#home .contact a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  margin: auto .5rem;
+  border: 1px solid rgba(var(--home-ink), .22);
+  border-radius: 50%;
+  background-color: rgba(var(--home-ink), .08);
+  background-image: linear-gradient(to left bottom, rgba(var(--home-ink), .28), rgba(var(--home-ink), .06));
+  box-shadow: inset 0 1px 0 rgba(var(--home-ink), .35), 0 2px 10px rgba(0, 0, 0, .25);
+  color: rgba(var(--home-ink), .85);
+  font-size: 1.25rem;
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  transition: color .25s ease, border-color .25s ease, background-color .25s ease,
+    box-shadow .25s ease, transform .25s ease;
+}
+
+#home .contact a svg {
+  display: block;
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+#home .contact a:hover,
+#home .contact a:focus-visible {
+  border-color: rgba(var(--home-ink), .45);
+  background-color: rgba(var(--home-ink), .16);
+  background-image: linear-gradient(to left bottom, rgba(var(--home-ink), .42), rgba(var(--home-ink), .16));
+  box-shadow: inset 0 1px 0 rgba(var(--home-ink), .45), 0 0 7px rgba(var(--home-ink), .55),
+    0 4px 14px rgba(0, 0, 0, .3);
+  color: rgba(var(--home-ink), 1);
+  transform: translateY(-1px);
+}
+
+#home .contact a:focus-visible {
+  outline: 2px solid rgba(var(--home-ink), .8);
+  outline-offset: 3px;
+}
+
+#home .contact a:active {
+  transform: translateY(0) scale(.96);
+}
+
+/* 兜底：不支持 backdrop-filter 的浏览器改用更实的半透明底，保证按钮依然看得清 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #home .contact a {
+    background-image: linear-gradient(to left bottom, rgba(var(--home-ink), .34), rgba(var(--home-ink), .16));
+  }
+
+  #home .contact a:hover,
+  #home .contact a:focus-visible {
+    background-image: linear-gradient(to left bottom, rgba(var(--home-ink), .5), rgba(var(--home-ink), .26));
+  }
+}
+
+
+/* 08 时间轴（主要成就） */
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.timeline .root {
+  position: relative;
+  margin-bottom: 24px;
+  padding-bottom: 2rem;
+}
+
+.timeline .root:first-child {
+  padding-bottom: 3rem;
+}
+
+/* 竖线：首尾两节做渐变收口，中间是实色半透明 */
+.timeline .root:after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 134px;
+  width: 6px;
+  height: 100%;
+  border-radius: 2px;
+  background-color: rgba(var(--mdui-color-primary), .3);
+}
+
+.timeline .root:first-child:after {
+  background: linear-gradient(to top, rgba(var(--mdui-color-primary), .3) calc(100% - 50px), rgba(var(--mdui-color-primary), 0) 100%);
+}
+
+.timeline .root:last-child:after {
+  background: linear-gradient(to bottom, rgba(var(--mdui-color-primary), .3) calc(100% - 50px), rgba(var(--mdui-color-primary), 0) 100%);
+}
+
+.timeline .root .date {
+  position: relative;
+  width: 140px;
+  margin-top: -.175rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.timeline .root .dot:after {
+  content: "";
+  position: absolute;
+  left: 129px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: rgb(var(--mdui-color-primary));
+}
+
+.timeline .root .event {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: -.125rem;
+  padding-left: 55px;
+}
+
+/* 宽屏：日期在左、事件在右，同一行 */
+@media (min-width: 768px) {
+  .timeline .root {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+}
+
+/* 窄屏：竖线靠左，日期与事件上下叠放 */
+@media (max-width: 767.98px) {
+  .timeline .root:after {
+    right: auto;
+    left: 8px;
+  }
+
+  .timeline .root .date {
+    width: 100%;
+    padding-left: 40px;
+    text-align: left;
+  }
+
+  .timeline .root .dot:after {
+    top: 0;
+    right: auto;
+    left: 3px;
+  }
+
+  .timeline .root .event {
+    position: relative;
+    width: 100%;
+    margin-top: .5rem;
+    padding-right: 0;
+    padding-left: 40px;
+  }
+}
+
+
+/* 09 捐赠记录表：容器即滚动体，表头 sticky，行靠斑马纹 / 悬停分层 */
+
+.sponsor {
+  /* 渠道徽标配色：浅色主题下用深一档的品牌色保证对比度 */
+  --st-wechat-fg: #09863f;
+  --st-wechat-bg: rgba(7, 193, 96, .12);
+  --st-alipay-fg: #1568d6;
+  --st-alipay-bg: rgba(22, 119, 255, .12);
+  --st-line: rgba(var(--mdui-color-on-surface), .08);
+  --st-zebra: rgba(var(--mdui-color-on-surface), .022);
+  --st-hover: rgba(var(--mdui-color-primary), .07);
+  --st-head-bg: rgb(var(--mdui-color-surface-container-high));
+
+  max-height: 61vh;
+  margin: 2.5rem 0 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--st-line);
+  border-radius: var(--mdui-shape-corner-large);
+  background-color: rgb(var(--mdui-color-surface-container));
+  box-shadow: var(--mdui-elevation-level1);
+  scrollbar-color: rgba(var(--mdui-color-on-surface), .28) transparent;
+  scrollbar-width: thin;
+}
+
+/* 深色主题下换成亮一档的渠道色 */
+html.mdui-theme-dark .sponsor {
+  --st-wechat-fg: #4ade80;
+  --st-wechat-bg: rgba(74, 222, 128, .16);
+  --st-alipay-fg: #7cb2ff;
+  --st-alipay-bg: rgba(124, 178, 255, .16);
+}
+
+@media (prefers-color-scheme: dark) {
+  html.mdui-theme-auto .sponsor {
+    --st-wechat-fg: #4ade80;
+    --st-wechat-bg: rgba(74, 222, 128, .16);
+    --st-alipay-fg: #7cb2ff;
+    --st-alipay-bg: rgba(124, 178, 255, .16);
+  }
+}
+
+.sponsor::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.sponsor::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sponsor::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(var(--mdui-color-on-surface), .22);
+  background-clip: content-box;
+}
+
+.sponsor::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(var(--mdui-color-on-surface), .38);
+}
+
+.sponsor .sponsor-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: rgb(var(--mdui-color-on-surface));
+  font-size: .875rem;
+  text-align: left;
+}
+
+.sponsor .sponsor-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--st-line);
+  background-color: var(--st-head-bg);
+  box-shadow: none;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.sponsor .sponsor-table thead th.st-amount {
+  text-align: right;
+}
+
+/* 渠道列：表头与徽标一起居中 */
+.sponsor .sponsor-table thead th:nth-child(4),
+.sponsor .sponsor-table tbody td:nth-child(4) {
+  text-align: center;
+}
+
+/* 宽屏下把时间 / 金额 / 渠道压到刚好够用，多出来的宽度全留给用户名 */
+@media (min-width: 576px) {
+  .sponsor .sponsor-table thead th:nth-child(1) { width: 11.5rem; }
+  .sponsor .sponsor-table thead th:nth-child(3) { width: 7.5rem; }
+  .sponsor .sponsor-table thead th:nth-child(4) { width: 8.5rem; }
+}
+
+.sponsor .sponsor-table tbody td {
+  padding: .8125rem 1.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--st-line);
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.sponsor .sponsor-table tbody tr {
+  transition: background-color .18s ease;
+}
+
+.sponsor .sponsor-table tbody tr:nth-child(even) {
+  background-color: var(--st-zebra);
+}
+
+.sponsor .sponsor-table tbody tr:hover {
+  background-color: var(--st-hover);
+}
+
+.sponsor .sponsor-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sponsor .st-time {
+  color: rgb(var(--mdui-color-on-surface-variant));
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  /* 日期与时间之间可折行：列宽不够时时间整体落到日期下面，两段本身都不拆开 */
+  white-space: normal;
+}
+
+.sponsor .st-date,
+.sponsor .st-clock {
+  white-space: nowrap;
+}
+
+.sponsor .st-name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.sponsor tbody .st-amount {
+  color: rgb(var(--mdui-color-primary));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sponsor .st-currency {
+  margin-right: .0625rem;
+  font-size: .75em;
+  font-weight: 500;
+  opacity: .7;
+}
+
+.sponsor .st-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .125rem .5rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.sponsor .st-tag--wechat {
+  background-color: var(--st-wechat-bg);
+  color: var(--st-wechat-fg);
+}
+
+.sponsor .st-tag--alipay {
+  background-color: var(--st-alipay-bg);
+  color: var(--st-alipay-fg);
+}
+
+/* 窄屏：收紧内边距，避免四列被挤到横向滚动 */
+@media (max-width: 575.98px) {
+  .sponsor {
+    border-radius: var(--mdui-shape-corner-medium);
+  }
+
+  .sponsor .sponsor-table {
+    font-size: .8125rem;
+  }
+
+  .sponsor .sponsor-table thead th,
+  .sponsor .sponsor-table tbody td {
+    padding: .75rem .5rem;
+  }
+
+  .sponsor .sponsor-table thead th {
+    letter-spacing: .04em;
+  }
+
+  .sponsor .st-time {
+    font-size: .75rem;
+  }
+
+  .sponsor .st-tag {
+    padding: .0625rem .4375rem;
+    font-size: .6875rem;
+  }
+}
+
+
+/* 10 顶栏 */
+
+.spacer {
+  flex-grow: 1;
+}
+
+.bar-btn {
+  margin: auto auto 0 8px;
+}
+
+/* 窄屏标题过长时省略，避免右侧按钮被挤出屏幕 */
+mdui-top-app-bar-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .bar-btn {
+    margin-left: 0;
+  }
+
+  mdui-top-app-bar-title {
+    font-size: 1.05rem;
+  }
+}
+
+
+/* 11 侧栏与正文布局：桌面端 sticky 常驻可收起，窄屏为滑出抽屉 + 遮罩 */
+
+#app {
+  position: relative;
+  --sidebar-w: 17.5rem;
+  --sidebar-ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* 顶栏属于第二屏：随内容流动，滚到顶部就吸附在那里常驻 */
+#topbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+}
+
+#top-bar {
+  position: relative;
+}
+
+#app-main {
+  display: flex;
+  align-items: flex-start;
+}
+
+#app-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------- 侧栏本体 ---------- */
+#sidebar {
+  position: sticky;
+  top: var(--topbar-h, 4rem);
+  z-index: 1100;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: var(--sidebar-w);
+  height: calc(100vh - var(--topbar-h, 4rem));
+  height: calc(100dvh - var(--topbar-h, 4rem));
+  overflow: hidden;
+  border-right: 1px solid rgba(var(--mdui-color-outline), .16);
+  background-color: rgb(var(--mdui-color-surface-container-low));
+  transition: width .28s var(--sidebar-ease), transform .28s var(--sidebar-ease),
+    border-color .28s linear, background-color .3s;
+}
+
+/* 面板本身只是焦点落点（tabindex="-1"），不画描边 */
+#sidebar:focus {
+  outline: none;
+}
+
+.sidebar-inner {
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-w);
+  height: 100%;
+  padding: 1rem .875rem 1.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* 收起时先淡出再隐藏；不写 visibility，让它继承 #sidebar 的状态 */
+  transition: opacity .2s ease, visibility 0s linear 0s;
+}
+
+.sidebar-inner::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-inner::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background-color: rgba(var(--mdui-color-on-surface), .18);
+}
+
+.sidebar-title {
+  padding: .25rem .875rem .75rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  height: 2.875rem;
+  padding: 0 .875rem;
+  border-radius: .875rem;
+  color: rgb(var(--mdui-color-on-surface-variant));
+  font-size: .95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.nav-item .nav-icon {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.nav-item .nav-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-item:hover {
+  background-color: rgba(var(--mdui-color-on-surface), .07);
+  color: rgb(var(--mdui-color-on-surface));
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid rgb(var(--mdui-color-primary));
+  outline-offset: -2px;
+}
+
+.nav-item.is-active {
+  background-color: rgb(var(--mdui-color-secondary-container));
+  color: rgb(var(--mdui-color-on-secondary-container));
+  font-weight: 700;
+}
+
+/* ---------- 抽屉遮罩：只在窄屏有意义 ---------- */
+#sidebar-scrim {
+  position: fixed;
+  inset: var(--topbar-h, 4rem) 0 0 0;
+  z-index: 1090;
+  background-color: rgba(var(--mdui-color-scrim), .42);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  touch-action: none;
+  transition: opacity .28s var(--sidebar-ease), visibility .28s;
+}
+
+/* ---------- 桌面端：常驻 / 可收起 ---------- */
+@media (min-width: 1080px) {
+  #sidebar-scrim {
+    display: none;
+  }
+
+  /* 收起的极限是 width: 0 + 溢出裁剪，内容同时淡出，正文自然占满 */
+  html.sidebar-collapsed #sidebar {
+    width: 0;
+    border-right-width: 0;
+  }
+
+  html.sidebar-collapsed .sidebar-inner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .16s ease, visibility 0s linear .16s;
+  }
+}
+
+/* ---------- 窄屏：滑出抽屉 ---------- */
+@media (max-width: 1079.98px) {
+  #app-main {
+    display: block;
+  }
+
+  #sidebar {
+    position: fixed;
+    top: var(--topbar-h, 4rem);
+    left: 0;
+    width: min(19rem, 84vw);
+    height: calc(100vh - var(--topbar-h, 4rem));
+    height: calc(100dvh - var(--topbar-h, 4rem));
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: none;
+    transition: transform .28s var(--sidebar-ease), visibility .28s,
+      box-shadow .28s linear, background-color .3s;
+  }
+
+  #sidebar .sidebar-inner {
+    width: 100%;
+  }
+
+  /* 打开时摘掉 visibility 过渡，focus 才能立即落进面板 */
+  html.sidebar-open #sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
+    transition: transform .28s var(--sidebar-ease), box-shadow .28s linear,
+      background-color .3s;
+  }
+
+  html.sidebar-open #sidebar-scrim {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* 抽屉打开时锁住页面滚动；保留滚槽宽度，避免窄桌面窗口下面板左右抖一下 */
+  html.sidebar-open {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+}
+
+
+/* 12 友情链接 */
+
+#friends .friends mdui-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: rgba(var(--mdui-color-on-secondary), 1);
+  /* 图标由 JS 内联 background-image 写入（相对路径按文档解析），这里只负责铺法 */
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* 两层同样的半透明底色叠加，作为卡片的玻璃感外观 */
+#friends .friends mdui-card:before,
+#friends .friends mdui-card:after {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  content: "";
+  background-color: rgba(var(--mdui-color-secondary), .25);
+}
+
+#friends .friends mdui-card > div {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* 13 页脚 / 回到顶部 / 杂项 */
+
+#footer .copyright {
+  font-size: .75rem;
+}
+
+#back-to-top {
+  position: fixed;
+  right: 1.75rem;
+  bottom: 4.5rem;
+  z-index: 666;
+  display: none;
+}
+
+#back-to-top.visible {
+  display: block;
+}
+
+
+/* 14 减少动效 */
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar,
+  #sidebar .sidebar-inner,
+  #sidebar-scrim {
+    transition: none !important;
+  }
+}

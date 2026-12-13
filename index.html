@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN" class="mdui-theme-auto">
+
+<head>
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>潘钜森的主页</title>
+    <meta name="description" content="潘钜森，男，荒野求生专家，毕业于Fu-King University。美国《时代》周刊杂志2006年度风云人物、《感动中国》2008年度人物特别奖获得者、联合国2019年度“地球卫士奖”联合获奖人、国际奥委会2022年“奥林匹克奖杯”获奖者">
+    <meta name="keywords" content="首页,博客,主页,潘钜森的博客,潘钜森的主页,潘钜森,潘钜,钜森,潘森,小潘潘,森森,森仔,森,木木木,帕金森,歪比巴卜,爸爸,geoisam,blogs,pjs,panjusen,pungeoisam">
+    <meta name="author" content="潘钜森">
+    <meta name="author-link" content="https://github.com/geoisam/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://geoisam.github.io/">
+    <meta property="og:title" content="潘钜森的主页">
+    <meta property="og:description" content="潘钜森，男，荒野求生专家，毕业于Fu-King University。美国《时代》周刊杂志2006年度风云人物、《感动中国》2008年度人物特别奖获得者、联合国2019年度“地球卫士奖”联合获奖人、国际奥委会2022年“奥林匹克奖杯”获奖者">
+    <meta property="og:image" content="assets/img/ic_logo_round.svg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://geoisam.github.io/">
+    <meta property="twitter:title" content="潘钜森的主页">
+    <meta property="twitter:description" content="潘钜森，男，荒野求生专家，毕业于Fu-King University。美国《时代》周刊杂志2006年度风云人物、《感动中国》2008年度人物特别奖获得者、联合国2019年度“地球卫士奖”联合获奖人、国际奥委会2022年“奥林匹克奖杯”获奖者">
+    <meta property="twitter:image" content="assets/img/ic_logo_round.svg">
+
+    <!-- QQ Sharing -->
+    <meta itemprop="name" content="潘钜森的主页">
+    <meta itemprop="image" content="assets/img/ic_logo_round.svg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/img/ic_logo_round.svg">
+
+    <!-- 首帧脚本：必须同步执行，不能加 defer/async，否则主题与侧栏会闪 -->
+    <script src="assets/js/boot.js"></script>
+
+    <!-- Style -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inconsolata:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+    <link rel="stylesheet" href="https://unpkg.com/mdui@2.1.5/mdui.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <mdui-circular-progress></mdui-circular-progress>
+    </div>
+
+    <!-- 首屏 -->
+    <section id="home">
+        <div class="container">
+            <div class="row justify-content-center align-items-end">
+                <div class="text-white text-center">
+                    <div class="avatar"></div>
+                    <div class="name my-3">Hi, I'm Geoisam.</div>
+                    <div class="desc">愿你一生欢喜，不为世俗所及</div>
+                    <ul class="contact my-4 p-0 d-flex justify-content-center"></ul>
+                </div>
+            </div>
+            <div class="mt-auto py-5 text-center">
+                <a href="#about" class="page-scroll text-white fs-1" aria-label="向下浏览">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 19.1642L18.2071 12.9571L16.7929 11.5429L12 16.3358L7.20712 11.5429L5.79291 12.9571L12 19.1642ZM12 13.5143L18.2071 7.30722L16.7929 5.89301L12 10.6859L7.20712 5.89301L5.79291 7.30722L12 13.5143Z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二屏：顶栏 + 侧栏 + 正文 -->
+    <div id="app">
+        <div id="topbar-wrap">
+            <mdui-top-app-bar id="top-bar" scroll-behavior="elevate">
+                <mdui-button-icon id="menu-btn" aria-label="打开导航">
+                    <span id="menu-icon" class="material-icons-outlined" aria-hidden="true">menu</span>
+                </mdui-button-icon>
+                <mdui-top-app-bar-title>潘钜森的主页</mdui-top-app-bar-title>
+                <div class="spacer"></div>
+
+                <mdui-dropdown trigger="click">
+                    <div class="bar-btn" slot="trigger">
+                        <mdui-tooltip placement="bottom" trigger="hover">
+                            <div slot="content">主题模式</div>
+                            <mdui-button-icon class="mode"></mdui-button-icon>
+                        </mdui-tooltip>
+                    </div>
+                    <mdui-menu class="theme" selects="single" value="auto">
+                        <mdui-menu-item class="item" value="light">浅色模式</mdui-menu-item>
+                        <mdui-menu-item class="item" value="dark">深色模式</mdui-menu-item>
+                        <mdui-divider></mdui-divider>
+                        <mdui-menu-item class="item" value="auto">跟随系统</mdui-menu-item>
+                    </mdui-menu>
+                </mdui-dropdown>
+
+                <mdui-tooltip placement="bottom" trigger="hover">
+                    <div slot="content">源代码</div>
+                    <mdui-button-icon class="bar-btn" href="https://github.com/geoisam/geoisam.github.io" target="_blank" rel="noopener">
+                        <mdui-icon src="assets/img/github.svg"></mdui-icon>
+                    </mdui-button-icon>
+                </mdui-tooltip>
+
+                <mdui-tooltip placement="bottom" trigger="hover">
+                    <div slot="content">小米互联互通服务</div>
+                    <mdui-button-icon class="bar-btn" href="https://geoisam.github.io/miconnect" target="_blank" rel="noopener">
+                        <mdui-icon src="assets/img/ic_logo_round.svg"></mdui-icon>
+                    </mdui-button-icon>
+                </mdui-tooltip>
+            </mdui-top-app-bar>
+        </div>
+
+        <div id="app-main">
+            <!-- 侧边导航：桌面端常驻并推开正文，窄屏为滑出抽屉 -->
+            <aside id="sidebar" aria-label="站点导航" tabindex="-1">
+                <div class="sidebar-inner">
+                    <div class="sidebar-title">导航</div>
+                    <nav aria-label="页面导航">
+                        <ul class="nav-list">
+                            <li>
+                                <a class="nav-item" href="#home">
+                                    <span class="nav-icon material-icons-outlined" aria-hidden="true">home</span>
+                                    <span class="nav-text">首页</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item" href="#about">
+                                    <span class="nav-icon material-icons-outlined" aria-hidden="true">person</span>
+                                    <span class="nav-text">关于我</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item" href="#achievements">
+                                    <span class="nav-icon material-icons-outlined" aria-hidden="true">emoji_events</span>
+                                    <span class="nav-text">主要成就</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item" href="#skills">
+                                    <span class="nav-icon material-icons-outlined" aria-hidden="true">bolt</span>
+                                    <span class="nav-text">战斗力</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item" href="#sponsor">
+                                    <span class="nav-icon material-icons-outlined" aria-hidden="true">volunteer_activism</span>
+                                    <span class="nav-text">捐赠赞赏</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item" href="#friends">
+                                    <span class="nav-icon material-icons-outlined" aria-hidden="true">bookmarks</span>
+                                    <span class="nav-text">友情链接</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="nav-item" href="https://geoisam.github.io/miconnect" target="_blank" rel="noopener">
+                                    <span class="nav-icon material-icons-outlined" aria-hidden="true">connected_tv</span>
+                                    <span class="nav-text">小米互联互通服务</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <div id="app-body">
+                <!-- 关于我 -->
+                <section id="about" class="py-5">
+                    <div class="container">
+                        <div class="row py-5">
+                            <div class="mx-auto text-center">
+                                <h2 class="fw-bold">关于我</h2>
+                                <div class="divider bg-primary mx-auto"></div>
+                            </div>
+                            <div class="col-xl-8 col-md-10 mx-auto">
+                                <div class="text-center py-5">
+                                    你好，我是
+                                    <a href="https://github.com/geoisam" target="_blank" rel="noopener">潘钜森</a>
+                                    ，一个爱装X的油腻保安大叔<br>
+                                    坐标
+                                    <a href="https://baike.baidu.com/item/中华人民共和国" target="_blank" rel="noopener">中国</a>
+                                    ，00后0.5，对复制粘贴怀有浓厚的兴趣<br>
+                                    最爱看的动画是
+                                    <a href="https://baike.baidu.com/item/航海王" target="_blank" rel="noopener">《海贼王》</a>
+                                    ，也因此记住了以下一句话：<br><br>
+                                    <div class="text-muted">
+                                        失った物ばかり　数えるな，無い物は無い，お前にまだ残っておる物は　何じゃ<br>
+                                        别总是数着失去的东西，失去了就是失去了，想想你还剩下些什么
+                                    </div>
+                                </div>
+                                <div class="used text-center">
+                                    <img class="m-1" src="https://skillicons.dev/icons?i=md,html,css,js,ts,py,php,java,dart" alt="Markdown、HTML、CSS、JavaScript、TypeScript、Python、PHP、Java、Dart" loading="lazy">
+                                    <img class="m-1" src="https://skillicons.dev/icons?i=jquery,bootstrap,wordpress,nodejs,npm,vue,react,kotlin,flutter" alt="jQuery、Bootstrap、WordPress、Node.js、npm、Vue、React、Kotlin、Flutter" loading="lazy">
+                                    <img class="m-1" src="https://skillicons.dev/icons?i=github,vscode,androidstudio,idea,pycharm,git,githubactions,powershell,cloudflare" alt="GitHub、VS Code、Android Studio、IntelliJ IDEA、PyCharm、Git、GitHub Actions、PowerShell、Cloudflare" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 主要成就 -->
+                <section id="achievements" class="bg-light py-5">
+                    <div class="container">
+                        <div class="row py-5">
+                            <div class="mx-auto text-center">
+                                <h2 class="fw-bold">主要成就</h2>
+                                <div class="divider bg-primary mx-auto"></div>
+                            </div>
+                            <div class="col-xl-8 col-10 mx-auto">
+                                <div class="card border-0 mt-5">
+                                    <div class="card-body">
+                                        <div class="timeline px-sm-5">
+                                            <div class="root"></div>
+                                            <div class="root">
+                                                <h5 class="date">2022</h5>
+                                                <div class="dot"></div>
+                                                <div class="event">
+                                                    <h6 class="mb-2">
+                                                        <a class="link-secondary" href="https://baike.baidu.com/item/奥林匹克奖杯" target="_blank" rel="noopener">荣获国际奥委会2022年 “奥林匹克奖杯”</a>
+                                                    </h6>
+                                                </div>
+                                            </div>
+                                            <div class="root">
+                                                <h5 class="date">2020</h5>
+                                                <div class="dot"></div>
+                                                <div class="event">
+                                                    <h6 class="mb-2">
+                                                        <a class="link-secondary" href="https://baike.baidu.com/item/感动中国2020年度人物" target="_blank" rel="noopener">荣获《感动中国》2020年度人物 “特别致敬”</a>
+                                                    </h6>
+                                                </div>
+                                            </div>
+                                            <div class="root">
+                                                <h5 class="date">2019</h5>
+                                                <div class="dot"></div>
+                                                <div class="event">
+                                                    <h6 class="mb-2">
+                                                        <a class="link-secondary" href="https://baike.baidu.com/item/地球卫士奖" target="_blank" rel="noopener">荣获联合国2019年度 “地球卫士奖”</a>
+                                                    </h6>
+                                                </div>
+                                            </div>
+                                            <div class="root">
+                                                <h5 class="date">2008</h5>
+                                                <div class="dot"></div>
+                                                <div class="event">
+                                                    <h6 class="mb-2">
+                                                        <a class="link-secondary" href="https://baike.baidu.com/item/感动中国2008年度人物" target="_blank" rel="noopener">荣获《感动中国》2008年度人物 “特别奖”</a>
+                                                    </h6>
+                                                </div>
+                                            </div>
+                                            <div class="root">
+                                                <h5 class="date">2006</h5>
+                                                <div class="dot"></div>
+                                                <div class="event">
+                                                    <h6 class="mb-2">
+                                                        <a class="link-secondary" href="https://baike.baidu.com/item/时代年度人物" target="_blank" rel="noopener">当选美国《时代》周刊2006年 “年度风云人物”</a>
+                                                    </h6>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 战斗力 -->
+                <section id="skills" class="py-5">
+                    <div class="container">
+                        <div class="row py-5">
+                            <div class="mx-auto text-center">
+                                <h2 class="fw-bold">战斗力</h2>
+                                <div class="divider bg-primary mx-auto"></div>
+                            </div>
+                            <div class="col-xl-8 col-10 mx-auto">
+                                <div class="skills row row-cols-1 row-cols-md-2 row-cols-xl-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 捐赠赞赏 -->
+                <section id="sponsor" class="bg-light py-5">
+                    <div class="container">
+                        <div class="row py-5">
+                            <div class="mx-auto text-center">
+                                <h2 class="fw-bold">捐赠赞赏</h2>
+                                <div class="divider bg-primary mx-auto"></div>
+                            </div>
+                            <div class="text-center">
+                                <img class="p-2" width="300" src="assets/img/wechat.jpg" loading="lazy" decoding="async" alt="微信收款码">
+                                <img class="p-2" width="300" src="assets/img/alipay.jpg" loading="lazy" decoding="async" alt="支付宝收款码">
+                            </div>
+                            <div class="col-xl-10 mx-auto">
+                                <div class="sponsor mdui-table"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 友情链接 -->
+                <section id="friends" class="py-5">
+                    <div class="container">
+                        <div class="row py-5">
+                            <div class="mx-auto text-center">
+                                <h2 class="fw-bold">友情链接</h2>
+                                <div class="divider bg-primary mx-auto"></div>
+                            </div>
+                            <div class="col-10 mx-auto">
+                                <div class="friends row row-cols-2 row-cols-md-4 row-cols-xl-6"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 页脚 -->
+                <footer id="footer" class="bg-light py-3">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12 text-muted text-center">
+                                <div class="copyright">
+                                    <div class="py-1">愿你一生欢喜，不为世俗所及</div>
+                                    <div class="py-1">Made with ❤️ by <a class="fw-bold" href="https://github.com/geoisam" target="_blank" rel="noopener">Geoisam</a>.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <!-- /#app-body -->
+        </div>
+        <!-- /#app-main -->
+
+        <!-- 窄屏抽屉遮罩 -->
+        <div id="sidebar-scrim" aria-hidden="true"></div>
+
+        <!-- 回到顶部 -->
+        <mdui-fab id="back-to-top" icon="arrow_upward--outlined"></mdui-fab>
+    </div>
+    <!-- /#app -->
+
+    <script src="assets/js/data.js"></script>
+    <script src="https://unpkg.com/mdui@2.1.5/mdui.global.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
